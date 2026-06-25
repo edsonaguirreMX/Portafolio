@@ -1,0 +1,18 @@
+{
+  "name": "vector-alpha-stock-app",
+  "version": "1.0.0",
+  "description": "Aplicación web responsiva para detalle de acciones, análisis fundamental, noticias y portafolio.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "stocks",
+    "portfolio",
+    "railway",
+    "finance"
+  ],
+  "author": "",
+  "license": "MIT"
+}

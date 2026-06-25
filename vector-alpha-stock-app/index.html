@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aplicación web responsiva para analizar acciones, noticias y portafolio.">
+  <title>VectorAlpha | Detalle de acción</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="VectorAlpha inicio">
+        <span class="brand-mark">V</span>
+        <span>VectorAlpha</span>
+      </a>
+
+      <form class="ticker-search" id="tickerSearch" role="search">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m21 21-4.2-4.2m1.2-5.3a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+        </span>
+        <input id="tickerInput" type="search" autocomplete="off" value="SPX" aria-label="Buscar empresa o ticker">
+        <div class="search-results" id="searchResults" aria-label="Resultados de búsqueda"></div>
+      </form>
+
+      <button class="portfolio-button" id="openPortfolio" type="button" aria-label="Abrir portafolio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M6 8V6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5V8m-1 4v7M7 12v7M4 8v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8"/></svg>
+        <span>Portafolio</span>
+        <strong id="portfolioCount">0</strong>
+      </button>
+    </header>
+
+    <main class="stock-layout">
+      <section class="main-panel">
+        <div class="hero-row">
+          <div>
+            <p class="eyebrow" id="stockSector">Private Equity Feed</p>
+            <h1 id="companyName">SpaceX</h1>
+            <div class="ticker-line">
+              <strong id="tickerSymbol">SPX</strong>
+              <span id="stockMeta">Mercado secundario · Estimación en vivo</span>
+            </div>
+          </div>
+
+          <div class="price-block">
+            <strong id="stockPrice">$187.42</strong>
+            <span id="stockChange" class="change-positive">▲ +2.84% hoy</span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="range-control" id="rangeControl" aria-label="Selector de rango temporal">
+            <button type="button" data-range="1H">1H</button>
+            <button type="button" data-range="4H" class="active">4H</button>
+            <button type="button" data-range="1D">1D</button>
+            <button type="button" data-range="1S">1S</button>
+          </div>
+
+          <button class="add-button" id="addPortfolio" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Añadir al portafolio</span>
+          </button>
+        </div>
+
+        <section class="chart-card" aria-label="Gráfico principal de precios">
+          <div class="chart-header">
+            <div>
+              <h2>Precio estimado</h2>
+              <p id="chartCaption">Rango 4H · Señal alcista con volumen institucional</p>
+            </div>
+            <div class="chart-stat">
+              <span>Volatilidad</span>
+              <strong id="volatilityLabel">Media</strong>
+            </div>
+          </div>
+          <div class="chart-stage">
+            <svg id="priceChart" viewBox="0 0 900 430" role="img" aria-label="Línea de precio"></svg>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side-panel">
+        <section class="metrics-card">
+          <div class="panel-title">
+            <h2>Métricas clave</h2>
+            <span id="updatedAt">Actualizado 11:24</span>
+          </div>
+          <div class="metric-grid" id="metricsGrid"></div>
+        </section>
+
+        <section class="fundamental-card">
+          <div class="panel-title">
+            <h2>Análisis fundamental</h2>
+            <span id="fundamentalScore">82/100</span>
+          </div>
+          <div class="score-track"><span id="scoreBar"></span></div>
+          <p id="fundamentalCopy">Crecimiento fuerte en ingresos, márgenes aún sensibles a inversión en capacidad y valuación exigente.</p>
+          <div class="signal-list" id="signalList"></div>
+        </section>
+
+        <section class="news-card">
+          <div class="panel-title">
+            <h2>Noticias recientes</h2>
+            <button id="refreshNews" type="button" aria-label="Refrescar noticias">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.65M20 4v6h-6"/></svg>
+            </button>
+          </div>
+          <div class="news-list" id="newsList"></div>
+        </section>
+      </aside>
+    </main>
+
+    <section class="portfolio-drawer" id="portfolioDrawer" aria-label="Portafolio personal" hidden>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <p class="eyebrow">Watchlist</p>
+            <h2>Portafolio personal</h2>
+          </div>
+          <button id="closePortfolio" type="button" aria-label="Cerrar portafolio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="portfolioList" class="portfolio-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
